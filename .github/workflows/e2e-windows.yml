@@ -2,20 +2,11 @@ name: e2e-windows
 # Prueba extremo a extremo de la app completa en un runner Windows real:
 # compila el .msi (igual que release.yml), lo instala en silencio y ejecuta la app instalada con
 # impresoras virtuales (Microsoft Print to PDF + PORTPROMPT). Ver scripts/e2e_windows.ps1.
+# Sin compilar en cada push o merge a main: corre a mano («Run workflow» en Actions) o al publicar un tag v*.
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths:
-      - "src/**"
-      - "src-tauri/**"
-      - "core/**"
-      - "extension/**"
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "package*.json"
-      - "scripts/e2e_windows.ps1"
-      - ".github/workflows/e2e-windows.yml"
+    tags: ["v*"]
 jobs:
   e2e:
     runs-on: windows-latest

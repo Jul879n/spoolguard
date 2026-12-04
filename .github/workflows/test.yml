@@ -1,14 +1,9 @@
 name: test
+# Sin compilar en cada push o merge a main: corre a mano («Run workflow» en Actions) o al publicar un tag v*.
 on:
-  push:
-    branches: [main]
-    # Cambios solo de documentación (manual, PDF, videos, README) no compilan ni prueban la app.
-    paths-ignore:
-      - "docs/**"
-      - "**/*.md"
-      - "scripts/manual-pdf.sh"
-      - "LICENSE"
   workflow_dispatch:
+  push:
+    tags: ["v*"]
 jobs:
   test:
     strategy:
