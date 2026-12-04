@@ -2,6 +2,12 @@ name: test
 on:
   push:
     branches: [main]
+    # Cambios solo de documentación (manual, PDF, videos, README) no compilan ni prueban la app.
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "scripts/manual-pdf.sh"
+      - "LICENSE"
   workflow_dispatch:
 jobs:
   test:
