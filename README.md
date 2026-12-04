@@ -33,6 +33,27 @@ SpoolGuard controla qué se imprime en una organización: retiene cada trabajo d
 
 Las capturas usan datos de ejemplo.
 
+## Manual de uso
+
+Manual completo en español, pantalla por pantalla, de la app de escritorio y del panel web del servidor. Cada capítulo se lee por sí solo y tiene su propio PDF.
+
+- **Todo en un PDF:** [SpoolGuard-manual.pdf](docs/manual/SpoolGuard-manual.pdf)
+- **Índice del manual:** [docs/manual](docs/manual/README.md)
+
+| Capítulo | PDF |
+|---|---|
+| 1. [Instalación y actualización](docs/manual/01-instalacion.md) | [PDF](docs/manual/pdf/01-instalacion.pdf) |
+| 2. [Configuración de inicio (asistente)](docs/manual/02-configuracion-de-inicio.md) | [PDF](docs/manual/pdf/02-configuracion-de-inicio.pdf) |
+| 3. [Impresoras](docs/manual/03-impresoras.md) | [PDF](docs/manual/pdf/03-impresoras.pdf) |
+| 4. [Reglas](docs/manual/04-reglas.md) | [PDF](docs/manual/pdf/04-reglas.pdf) |
+| 5. [Registro](docs/manual/05-registro.md) | [PDF](docs/manual/pdf/05-registro.pdf) |
+| 6. [Inventario y red](docs/manual/06-inventario-y-red.md) | [PDF](docs/manual/pdf/06-inventario-y-red.pdf) |
+| 7. [Ajustes y copias de seguridad](docs/manual/07-ajustes-y-copias.md) | [PDF](docs/manual/pdf/07-ajustes-y-copias.pdf) |
+| 8. [Extensión de navegador](docs/manual/08-extension-navegador.md) | [PDF](docs/manual/pdf/08-extension-navegador.pdf) |
+| 9. [Servidor (panel web)](docs/manual/09-servidor.md) | [PDF](docs/manual/pdf/09-servidor.pdf) |
+| 10. [Bandeja, menú y atajos](docs/manual/10-bandeja-menu-y-atajos.md) | [PDF](docs/manual/pdf/10-bandeja-menu-y-atajos.pdf) |
+| 11. [Problemas frecuentes](docs/manual/11-problemas-frecuentes.md) | [PDF](docs/manual/pdf/11-problemas-frecuentes.pdf) |
+
 ## Videos
 
 **Introducción (~45 s)**
@@ -77,6 +98,7 @@ La app abre sola el asistente **Configuración de inicio** la primera vez. Guía
 
 | Tema | Archivo |
 |---|---|
+| Manual de uso (capítulos y PDF) | [docs/manual/](docs/manual/README.md) · [PDF](docs/manual/SpoolGuard-manual.pdf) |
 | Instalación por sistema y desinstalación | [docs/instalacion.md](docs/instalacion.md) |
 | Firma y verificación de releases | [docs/firma-releases.md](docs/firma-releases.md) |
 | Primeros pasos | [docs/primeros-pasos.md](docs/primeros-pasos.md) |
