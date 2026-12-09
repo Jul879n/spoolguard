@@ -1,5 +1,7 @@
 # 10. Bandeja, menú y atajos
 
+Video de este capítulo: [10 – Bandeja, menú y atajos](../media/manual/10-bandeja-menu-y-atajos.mp4)
+
 ## Qué ves
 
 ### Ícono de la bandeja

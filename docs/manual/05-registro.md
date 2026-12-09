@@ -1,5 +1,7 @@
 # 5. Registro
 
+Video de este capítulo: [05 – Registro](../media/manual/05-registro.mp4)
+
 ## Qué ves
 
 La vista **Registro** tiene dos pestañas: **Eventos** y **Quién imprimió qué**. Ambas comparten los filtros de la barra superior.

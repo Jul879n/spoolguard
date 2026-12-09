@@ -1,5 +1,7 @@
 # 3. Impresoras
 
+Video de este capítulo: [03 – Impresoras](../media/manual/03-impresoras.mp4)
+
 ## Qué ves
 
 ![Vista Impresoras](img/impresoras.png)

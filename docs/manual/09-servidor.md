@@ -1,5 +1,7 @@
 # 9. Servidor (panel web)
 
+Video de este capítulo: [09 – Servidor](../media/manual/09-servidor.mp4)
+
 ## Qué ves
 
 En modo servidor, SpoolGuard corre en un contenedor Docker con CUPS. Los PC imprimen a una cola IPP del servidor; el servidor retiene cada trabajo, lo evalúa con las mismas reglas y lo libera o lo cancela. Se administra desde un panel web con la misma interfaz que la app de escritorio. No hay que instalar nada en los PC que se bloquean.

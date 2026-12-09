@@ -66,6 +66,23 @@ https://github.com/user-attachments/assets/e7e5c7c8-608a-458e-8afa-51280af235d3
 
 Con subtítulos y voz sintética en español (generada localmente); sin música de fondo. Hechos con HyperFrames.
 
+### Tutoriales del manual
+
+Un video por tema, cada uno completo por sí solo, con voz y subtítulos en español. Índice con miniaturas: [docs/media/manual](docs/media/manual/README.md).
+
+| Tutorial | Capítulo |
+|---|---|
+| [01 · Instalación y actualización](docs/media/manual/01-instalacion.mp4) | [docs/manual/01-instalacion.md](docs/manual/01-instalacion.md) |
+| [02 · Configuración de inicio](docs/media/manual/02-configuracion-de-inicio.mp4) | [docs/manual/02-configuracion-de-inicio.md](docs/manual/02-configuracion-de-inicio.md) |
+| [03 · Impresoras](docs/media/manual/03-impresoras.mp4) | [docs/manual/03-impresoras.md](docs/manual/03-impresoras.md) |
+| [04 · Reglas](docs/media/manual/04-reglas.mp4) | [docs/manual/04-reglas.md](docs/manual/04-reglas.md) |
+| [05 · Registro](docs/media/manual/05-registro.mp4) | [docs/manual/05-registro.md](docs/manual/05-registro.md) |
+| [06 · Inventario y red](docs/media/manual/06-inventario-y-red.mp4) | [docs/manual/06-inventario-y-red.md](docs/manual/06-inventario-y-red.md) |
+| [07 · Ajustes y copias de seguridad](docs/media/manual/07-ajustes-y-copias.mp4) | [docs/manual/07-ajustes-y-copias.md](docs/manual/07-ajustes-y-copias.md) |
+| [08 · Extensión de navegador](docs/media/manual/08-extension-navegador.mp4) | [docs/manual/08-extension-navegador.md](docs/manual/08-extension-navegador.md) |
+| [09 · Servidor (panel web)](docs/media/manual/09-servidor.mp4) | [docs/manual/09-servidor.md](docs/manual/09-servidor.md) |
+| [10 · Bandeja, menú y atajos](docs/media/manual/10-bandeja-menu-y-atajos.mp4) | [docs/manual/10-bandeja-menu-y-atajos.md](docs/manual/10-bandeja-menu-y-atajos.md) |
+
 ## Instalación rápida
 
 Descarga el archivo de tu sistema desde la [última release](https://github.com/Jul879n/spoolguard/releases/latest):
@@ -98,7 +115,7 @@ La app abre sola el asistente **Configuración de inicio** la primera vez. Guía
 
 | Tema | Archivo |
 |---|---|
-| Manual de uso (capítulos y PDF) | [docs/manual/](docs/manual/README.md) · [PDF](docs/manual/SpoolGuard-manual.pdf) |
+| Manual de uso (capítulos, PDF y videos) | [docs/manual/](docs/manual/README.md) · [PDF](docs/manual/SpoolGuard-manual.pdf) · [videos](docs/media/manual/README.md) |
 | Instalación por sistema y desinstalación | [docs/instalacion.md](docs/instalacion.md) |
 | Firma y verificación de releases | [docs/firma-releases.md](docs/firma-releases.md) |
 | Primeros pasos | [docs/primeros-pasos.md](docs/primeros-pasos.md) |

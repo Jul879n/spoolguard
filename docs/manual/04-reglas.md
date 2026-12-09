@@ -1,5 +1,7 @@
 # 4. Reglas
 
+Video de este capítulo: [04 – Reglas](../media/manual/04-reglas.mp4)
+
 ## Qué ves
 
 ![Regla global](img/reglas-global.png)
