@@ -443,6 +443,51 @@ pub fn set_hold(printer: &str, hold: bool, leave_paused: bool) -> Result<(), Str
     Ok(())
 }
 
+/// Deja todas las colas locales como sin SpoolGuard: olvida el estado en proceso, reanuda los trabajos
+/// pausados y la cola. Devuelve los errores (vacío = todo bien).
+pub fn restore_all() -> Vec<String> {
+    let names = match list_printers() {
+        Ok(n) => n,
+        Err(e) => return vec![e],
+    };
+    let mut errs = vec![];
+    for name in names {
+        let h = match Handle::open(&name) {
+            Ok(h) => h,
+            Err(e) => {
+                errs.push(format!("{name}: {e}"));
+                continue;
+            }
+        };
+        {
+            let mut s = state();
+            s.holding.remove(&name);
+            s.spool_wait.remove(&name);
+            let tokens: Vec<u32> = s.by_token.iter().filter(|(_, (p, _, _))| p == &name).map(|(t, _)| *t).collect();
+            for t in tokens {
+                s.released.remove(&t);
+            }
+        }
+        stop_watch(&name);
+        match h.jobs() {
+            Ok(jobs) => {
+                for j in jobs.iter().filter(|j| j.paused() && !j.done()) {
+                    if let Err(e) = h.job_control(j.id, JOB_CONTROL_RESUME) {
+                        errs.push(format!("{name}: trabajo {}: {e}", j.id));
+                    }
+                }
+            }
+            Err(e) => errs.push(format!("{name}: {e}")),
+        }
+        if h.printer_paused() == Ok(true) {
+            if let Err(e) = h.printer_control(PRINTER_CONTROL_RESUME) {
+                errs.push(format!("{name}: {e}"));
+            }
+        }
+    }
+    errs
+}
+
 /// Hay trabajos liberados aún en cola: la cola está activa y conviene sondear rápido.
 pub fn busy() -> bool {
     let s = state();

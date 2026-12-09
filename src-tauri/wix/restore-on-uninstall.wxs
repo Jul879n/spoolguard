@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="SgRestoreOnUninstall" Guid="5F865A55-D6C1-435F-803E-B2DDE1EB5D34" Win64="yes">
+        <RegistryValue Root="HKLM" Key="Software\SpoolGuard" Name="RestoreOnUninstall" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+    <CustomAction Id="SgRestorePrinters" FileKey="Path" ExeCommand="--restore --uninstall" Execute="deferred" Impersonate="no" Return="ignore"/>
+    <InstallExecuteSequence>
+      <Custom Action="SgRestorePrinters" Before="RemoveFiles">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>
+    </InstallExecuteSequence>
+  </Fragment>
+</Wix>

@@ -107,6 +107,10 @@ jobs:
           else
             cp ${{ matrix.src }} "dist/SpoolGuard-${VERSION}-${{ matrix.out }}"
           fi
+          # Rescate sin la app: deja las impresoras de Windows como sin SpoolGuard (se firma como el resto de dist/).
+          if [ "${{ matrix.name }}" = windows ]; then
+            cp scripts/restaurar-impresoras.ps1 "dist/SpoolGuard-restaurar-impresoras-${VERSION}.ps1"
+          fi
           ls -la dist
 
       - uses: actions/upload-artifact@v4

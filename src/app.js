@@ -688,6 +688,9 @@ async function renderSettings() {
     <div class="field">Estricto: no imprimir si la app no responde ${sw("s-strict", !!s.strict, "Estricto: no imprimir si la app no responde")}</div>
     <div class="sub" style="margin:6px 0">${s.strict ? "Estricto activo: si la app no da el veredicto a tiempo (o está cerrada), el trabajo NO se imprime y queda retenido hasta que la app lo evalúe. Riesgo: con la app cerrada nadie imprime en estas colas."+(IS_WIN?" Conviene una espera larga (p. ej. 120 s).":" En macOS y Linux la espera no tiene límite: el plazo de arriba no se aplica y los trabajos de la cola quedan detrás del retenido.") : "Apagado: pasada la espera sin veredicto (o con la app cerrada) el trabajo se imprime, para no parar la oficina."}</div>
     <div class="field"><span class="sub"></span>${gOn ? '<button class="btn" id="g-off">Desactivar</button>' : ""}<button class="btn pri" id="g-inst">${gOn >= gTot && gTot ? "Reparar" : "Activar"}</button></div></div>` : ""}
+  ${IS_WIN && !window.__MODO_SERVIDOR__ ? `<div class="card"><h3>Restaurar impresoras de Windows</h3>
+    <div class="sub" style="margin:6px 0">Deja las colas como sin SpoolGuard: desactiva el control en todas las impresoras (las reglas se conservan), reanuda las colas y trabajos en pausa y quita la protección previa. Pide permiso de administrador (UAC).</div>
+    <div class="field"><span class="sub"></span><button class="btn" id="r-win">Restaurar impresoras</button></div></div>` : ""}
   <div class="card"><h3>Extensión de navegador (opcional, para sitios web)</h3>
     <div class="field">Estado ${extBadge}</div>
     <div class="sub" style="margin:6px 0">El host se registra solo al abrir la app${ext?.registered.length ? " (" + esc(ext.registered.join(", ")) + ")" : ""}. Chrome exige cargar la extensión una vez: Modo desarrollador → Cargar descomprimida → elegir la carpeta.</div>
@@ -714,6 +717,10 @@ async function renderSettings() {
   if ($("#g-off")) $("#g-off").onclick = async () => {
     if (!await confirmNative("Se quitará la protección previa y las colas volverán a su configuración original. Los trabajos podrán salir sin esperar el veredicto de la app. ¿Continuar?", "Desactivar")) return;
     $("#g-off").disabled = true; try { await call("guard_uninstall"); toast("Protección desactivada"); } finally { renderSettings(); }
+  };
+  if ($("#r-win")) $("#r-win").onclick = async () => {
+    if (!await confirmNative("Se desactivará el control en todas las impresoras y las colas volverán a imprimir sin pasar por SpoolGuard. ¿Continuar?", "Restaurar")) return;
+    $("#r-win").disabled = true; try { toast(await call("restore_printers")); } finally { renderSettings(); }
   };
   $("#s-auto").onclick = async () => { await call("set_autostart", { enabled: !auto }); renderSettings(); };
   const seg = (id, key) => $(id).querySelectorAll("button").forEach((b) => b.onclick = async () => { await push({ [key]: b.dataset.v }); renderSettings(); });

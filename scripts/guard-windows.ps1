@@ -126,7 +126,13 @@ try {
         $left = @(Get-Printer | Where-Object { $_.PrintProcessor -eq $PP })
         if ($left.Count) { Say "Quedan $($left.Count) colas con el procesador: no se retira."; }
         else {
-            if (Test-Path $RegPP) { $e = [SgSpool]::DelPP($PP); if ($e) { throw "DeletePrintProcessor fallo (error $e)." }; Say 'Print processor retirado.' }
+            if (Test-Path $RegPP) {
+                $e = [SgSpool]::DelPP($PP)
+                # 1798 (ERROR_UNKNOWN_PRINTPROCESSOR): el spooler ya no lo conoce y solo queda la clave; se limpia y no es un fallo.
+                if ($e -eq 1798) { Remove-Item -Path $RegPP -Recurse -Force -ErrorAction SilentlyContinue; Say 'Print processor ya no registrado en el spooler: clave residual retirada.' }
+                elseif ($e) { throw "DeletePrintProcessor fallo (error $e)." }
+                else { Say 'Print processor retirado.' }
+            }
             $dst = Join-Path ([SgSpool]::Dir()) ($PP + '.dll')
             if (Test-Path $dst) { Restart-Spooler { Remove-Item -Path $dst -Force -ErrorAction SilentlyContinue } }
             Remove-Item -Path (Join-Path $Data 'verdicts') -Recurse -Force -ErrorAction SilentlyContinue

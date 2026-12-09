@@ -152,6 +152,34 @@ fn retiene_lista_libera_y_cancela() {
     ps(&format!("Get-PrintJob -PrinterName {p} | Remove-PrintJob; Remove-Printer -Name {p}; Remove-PrinterPort -Name '{port}' -ErrorAction SilentlyContinue"));
 }
 
+#[test]
+fn restaurar_reanuda_cola_y_trabajos() {
+    let p = "CtrlTestRestore";
+    let base = std::env::var("ProgramData").unwrap_or_else(|_| r"C:\ProgramData".into());
+    let port = format!(r"{base}\ctrltest-restore.prn");
+    let out = ps(&format!(
+        "Get-PrintJob -PrinterName {p} -ErrorAction SilentlyContinue | Remove-PrintJob -ErrorAction SilentlyContinue; \
+         Remove-Printer -Name {p} -ErrorAction SilentlyContinue; Remove-PrinterPort -Name '{port}' -ErrorAction SilentlyContinue; \
+         Add-PrinterDriver -Name 'Generic / Text Only' -ErrorAction SilentlyContinue; \
+         Add-PrinterPort -Name '{port}' -ErrorAction Stop; \
+         Add-Printer -Name {p} -DriverName 'Generic / Text Only' -PortName '{port}' -ErrorAction Stop; 'ok'"
+    ));
+    assert!(out.contains("ok"), "no se pudo crear la impresora: {out}");
+
+    spooler::set_hold(p, true, false).unwrap();
+    submit(p, "doc-r.txt");
+    assert_eq!(wait_jobs(p, 1).len(), 1, "debe haber 1 trabajo retenido");
+
+    let errs: Vec<String> = spooler::restore_all().into_iter().filter(|e| e.starts_with(p)).collect();
+    assert!(errs.is_empty(), "restore_all: {errs:?}");
+    sleep(Duration::from_secs(1));
+    assert!(!spooler::is_paused(p), "la cola debe quedar sin pausa");
+    let n = ps(&format!("(Get-PrintJob -PrinterName {p} | Where-Object {{ $_.JobStatus -match 'Paused' }} | Measure-Object).Count"));
+    assert!(n.trim().ends_with('0'), "no deben quedar trabajos en pausa: {n}");
+
+    ps(&format!("Get-PrintJob -PrinterName {p} -ErrorAction SilentlyContinue | Remove-PrintJob; Remove-Printer -Name {p}; Remove-PrinterPort -Name '{port}' -ErrorAction SilentlyContinue"));
+}
+
 /// Cola con puerto TCP lento: el trabajo liberado se queda «imprimiendo» (el receptor tarda en leer).
 fn slow_queue(p: &str, tcp_port: u16) -> std::thread::JoinHandle<()> {
     use std::{io::Read, net::TcpListener};

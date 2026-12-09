@@ -414,7 +414,7 @@ async fn list_printers(s: tauri::State<'_, Shared>) -> Result<Vec<PrinterView>, 
     Ok(names.into_iter().zip(rules).zip(infos).map(|((name, rules), info)| PrinterView { name, rules, info }).collect())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn set_rules(s: tauri::State<Shared>, printer: String, rules: PrinterRules) -> Result<Option<String>, String> {
     guard(&s)?;
     // Solo impresoras reales del sistema (un nombre con '-' inicial se leería como opción).
@@ -440,7 +440,7 @@ fn set_rules(s: tauri::State<Shared>, printer: String, rules: PrinterRules) -> R
 
 /// Windows: añade a la cola un ACE para Usuarios autenticados (AU) con los mismos derechos que el ACE de
 /// Administradores (BA) del descriptor por defecto: administrar impresora y documentos. Pide UAC una vez.
-#[tauri::command]
+#[tauri::command(async)]
 fn grant_printer_access(s: tauri::State<Shared>, printer: String) -> Result<(), String> {
     guard(&s)?;
     #[cfg(not(windows))]
@@ -450,7 +450,6 @@ fn grant_printer_access(s: tauri::State<Shared>, printer: String) -> Result<(), 
     }
     #[cfg(windows)]
     {
-        use base64::Engine;
         if !queue::list_printers()?.contains(&printer) {
             return Err("Impresora desconocida".into());
         }
@@ -459,8 +458,7 @@ fn grant_printer_access(s: tauri::State<Shared>, printer: String) -> Result<(), 
              if ($s -notmatch '\\(A;[A-Z]*;[A-Z]*;;;AU\\)') {{ Set-Printer -Name $n -PermissionSDDL ($s + '(A;;LCSWSDRCWDWO;;;AU)(A;OIIO;RPWPSDRCWDWO;;;AU)') }}",
             printer.replace('\'', "''")
         );
-        let utf16: Vec<u8> = script.encode_utf16().flat_map(|u| u.to_le_bytes()).collect();
-        let enc = base64::engine::general_purpose::STANDARD.encode(utf16);
+        let enc = encode_ps(&script);
         // El PowerShell elevado hereda el código de salida mediante -PassThru.
         let outer = format!(
             "$p = Start-Process powershell -Verb RunAs -Wait -PassThru -WindowStyle Hidden -ArgumentList '-NoProfile','-EncodedCommand','{enc}'; exit $p.ExitCode"
@@ -487,7 +485,7 @@ struct GlobalResult {
     denied: Vec<String>,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn set_global_rules(s: tauri::State<Shared>, rules: PrinterRules) -> Result<GlobalResult, String> {
     guard(&s)?;
     let names = queue::list_printers()?;
@@ -1061,7 +1059,7 @@ fn export_extension_zip(app: AppHandle, s: tauri::State<Shared>, path: String) -
 
 /// Protección previa a la impresión: (colas protegidas, colas protegibles, plataforma compatible).
 /// macOS/Linux: filtro de CUPS (scripts/guard-cups.sh). Windows: print processor `spoolguardpp` (crate winguard).
-#[tauri::command]
+#[tauri::command(async)]
 fn guard_status(s: tauri::State<Shared>) -> (usize, usize, bool) {
     #[cfg(unix)]
     let (on, total) = queue::guard_status_of(Some(&controlled_queues(&s)));
@@ -1081,14 +1079,14 @@ fn controlled_queues(s: &Shared) -> Vec<String> {
 }
 
 /// Instala la protección en las colas con permisos de administrador (diálogo nativo de contraseña o UAC).
-#[tauri::command]
+#[tauri::command(async)]
 fn guard_install(app: AppHandle, s: tauri::State<Shared>) -> Result<String, String> {
     guard(&s)?;
     guard_run(&app, &s, "install")
 }
 
 /// Quita la protección y restaura las colas como estaban.
-#[tauri::command]
+#[tauri::command(async)]
 fn guard_uninstall(app: AppHandle, s: tauri::State<Shared>) -> Result<String, String> {
     guard(&s)?;
     guard_run(&app, &s, "uninstall")
@@ -1136,12 +1134,99 @@ fn guard_run(_app: &AppHandle, s: &Shared, action: &str) -> Result<String, Strin
     }
 }
 
+/// UTF-16LE + base64: formato de `powershell -EncodedCommand`.
+#[cfg(windows)]
+fn encode_ps(body: &str) -> String {
+    use base64::Engine;
+    let utf16: Vec<u8> = body.encode_utf16().flat_map(|u| u.to_le_bytes()).collect();
+    base64::engine::general_purpose::STANDARD.encode(utf16)
+}
+
+/// Modo `--restore` (ya elevado; lo usan el botón «Restaurar impresoras» y el desinstalador): quita la protección
+/// previa y deja todas las colas sin pausa. Con `uninstall` cierra antes las demás instancias (app colgada, guardián).
+pub fn restore_cli(uninstall: bool) -> i32 {
+    #[cfg(not(windows))]
+    {
+        let _ = uninstall;
+        eprintln!("Solo disponible en Windows");
+        1
+    }
+    #[cfg(windows)]
+    {
+        let mut errs: Vec<String> = Vec::new();
+        if uninstall {
+            if let Some(exe) = std::env::current_exe().ok().and_then(|p| p.file_name().map(|n| n.to_string_lossy().to_string())) {
+                let _ = printers::no_window(std::process::Command::new("taskkill").args([
+                    "/F".to_string(),
+                    "/FI".to_string(),
+                    format!("IMAGENAME eq {exe}"),
+                    "/FI".to_string(),
+                    format!("PID ne {}", std::process::id()),
+                ]))
+                .output();
+            }
+        }
+        // Antes de reanudar: `uninstall` puede reiniciar el Spooler.
+        let body = format!("& {{ {} }} -Action 'uninstall'", queue::GUARD_SCRIPT);
+        match printers::no_window(std::process::Command::new("powershell").args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-EncodedCommand", &encode_ps(&body)])).output() {
+            Ok(o) if o.status.success() => {}
+            Ok(o) => errs.push(format!("No se pudo quitar la protección previa (código {:?})", o.status.code())),
+            Err(e) => errs.push(format!("No se pudo quitar la protección previa: {e}")),
+        }
+        errs.extend(queue::restore_all());
+        for e in &errs {
+            eprintln!("{e}");
+        }
+        if errs.is_empty() { 0 } else { 1 }
+    }
+}
+
+/// Windows: apaga el control en todas las colas y restaura las impresoras (UAC una vez).
+#[tauri::command(async)]
+fn restore_printers(s: tauri::State<Shared>) -> Result<String, String> {
+    guard(&s)?;
+    #[cfg(not(windows))]
+    {
+        Err("Solo disponible en Windows".into())
+    }
+    #[cfg(windows)]
+    {
+        {
+            let _g = hold_guard();
+            {
+                let mut cfg = s.config.lock().unwrap();
+                cfg.global.enabled = false;
+                for r in cfg.printers.values_mut() {
+                    r.enabled = false;
+                }
+            }
+            for p in managed(&s.dir).into_keys() {
+                free_queue_locked(&s.dir, &p);
+            }
+        }
+        save(&s)?;
+        let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+        let exe = exe.to_string_lossy().trim_start_matches(r"\\?\").replace('\'', "''");
+        let outer = format!(
+            "$p = Start-Process -FilePath '{exe}' -ArgumentList '--restore' -Verb RunAs -Wait -PassThru -WindowStyle Hidden; exit $p.ExitCode"
+        );
+        let out = printers::no_window(std::process::Command::new("powershell").args(["-NoProfile", "-Command", &outer]))
+            .output()
+            .map_err(|e| e.to_string())?;
+        if out.status.success() {
+            log_notice(&s, "Impresoras restauradas: control desactivado en todas las colas".into());
+            Ok("Impresoras restauradas: colas reanudadas y control desactivado".into())
+        } else {
+            Err("No se pudo restaurar todo (¿se canceló la confirmación de administrador?). El control ya quedó desactivado.".into())
+        }
+    }
+}
+
 /// Windows: ejecuta scripts/guard-windows.ps1 elevado (UAC una vez). El script va dentro del comando (`-EncodedCommand`),
 /// no en un archivo: así otro proceso del usuario no puede cambiarlo antes de que corra como administrador. La DLL se toma
 /// de la carpeta de recursos de la app (Program Files, solo escribible por administradores).
 #[cfg(windows)]
 fn guard_run(app: &AppHandle, _s: &Shared, action: &str) -> Result<String, String> {
-    use base64::Engine;
     let dll = app.path().resource_dir().map_err(|e| e.to_string())?.join("winguard.dll");
     if action == "install" && !dll.is_file() {
         return Err("Falta winguard.dll junto a la aplicación: reinstala SpoolGuard".into());
@@ -1160,8 +1245,7 @@ fn guard_run(app: &AppHandle, _s: &Shared, action: &str) -> Result<String, Strin
         return Err("No se pudo identificar al usuario de Windows".into());
     }
     let body = format!("& {{ {} }} -Action '{action}' -Owner '{sid}' -Dll '{dll}'", queue::GUARD_SCRIPT);
-    let utf16: Vec<u8> = body.encode_utf16().flat_map(|u| u.to_le_bytes()).collect();
-    let enc = base64::engine::general_purpose::STANDARD.encode(utf16);
+    let enc = encode_ps(&body);
     if enc.len() > 28_000 {
         return Err("El script de instalación es demasiado largo para la línea de comandos".into());
     }
@@ -1548,7 +1632,7 @@ fn do_import(s: &State, json: &str, modo: &Option<serde_json::Value>) -> Result<
     }))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 fn apply_import(s: tauri::State<Shared>, json: String, modo: Option<serde_json::Value>) -> Result<serde_json::Value, String> {
     guard(&s)?;
     do_import(&s, &json, &modo)
@@ -1562,7 +1646,7 @@ fn export_rules(s: tauri::State<Shared>) -> Result<String, String> {
 }
 
 /// Compatibilidad: acepta archivos de reglas antiguos y nuevos; reemplaza reglas y parámetros.
-#[tauri::command]
+#[tauri::command(async)]
 fn import_rules(s: tauri::State<Shared>, json: String) -> Result<Option<String>, String> {
     guard(&s)?;
     let r = do_import(&s, &json, &Some(serde_json::json!({"reglas": "reemplazar", "parametros": "reemplazar"})))?;
@@ -1647,6 +1731,22 @@ fn update_tray(app: &AppHandle, s: &State, last: &mut String) {
         let _ = t.status.set_text(&text);
         let _ = t.pause.set_text(if paused { "Reanudar control" } else { "Pausar control" });
         *last = text;
+    }
+}
+
+/// Reaplica la retención de las colas controladas (el estado del SO puede haber cambiado durante el reinicio)
+/// y libera las colas retenidas que ya no tienen control. Corre en el hilo del worker: el spooler puede tardar.
+fn reapply_holds(state: &Shared) {
+    let cfg = state.config.lock().unwrap().clone();
+    for p in queue::list_printers().unwrap_or_default() {
+        if wants_hold(&cfg, &p) && apply_hold(&state.dir, &p, true).is_err() {
+            notice_hold_failed(state, &p);
+        }
+    }
+    for p in managed(&state.dir).into_keys() {
+        if !wants_hold(&cfg, &p) {
+            free_queue(&state.dir, &p);
+        }
     }
 }
 
@@ -1963,22 +2063,6 @@ pub fn run() {
                     }
                 }
             }
-            // Reaplica la retención de las colas controladas (el estado del SO puede haber cambiado
-            // durante el reinicio) y el estado de pausa guardado.
-            {
-                let cfg = state.config.lock().unwrap().clone();
-                for p in queue::list_printers().unwrap_or_default() {
-                    if wants_hold(&cfg, &p) && apply_hold(&state.dir, &p, true).is_err() {
-                        notice_hold_failed(&state, &p);
-                    }
-                }
-                // Colas retenidas por la app que ya no tienen control: liberar.
-                for p in managed(&state.dir).into_keys() {
-                    if !wants_hold(&cfg, &p) {
-                        free_queue(&state.dir, &p);
-                    }
-                }
-            }
             if let Some(w) = warn {
                 log_notice(&state, w);
             }
@@ -2105,7 +2189,10 @@ pub fn run() {
                 dock(app.handle(), false);
             }
             let handle = app.handle().clone();
-            thread::spawn(move || worker(handle, state));
+            thread::spawn(move || {
+                reapply_holds(&state);
+                worker(handle, state)
+            });
             Ok(())
         })
         .on_window_event(|w, ev| {
@@ -2126,7 +2213,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             list_printers, set_rules, grant_printer_access, get_global_rules, set_global_rules, get_activity, export_rules, import_rules, set_paused, get_paused,
             clear_log, export_log_csv, query_events, get_inventory, summarize_events, get_network_settings, set_network_settings, direct_status, discover_network, discover_status, discover_cancel, get_sync_status, get_settings, set_settings, has_password, verify_password,
-            set_password, write_text_file, read_text_file, read_backup_file, export_backup, preview_import, apply_import, app_icon, extension_status, open_extension, list_browsers, install_extension, export_extension_zip, get_autostart, set_autostart, list_apps, guard_status, guard_install, guard_uninstall, app_version, check_update, download_update, open_release_page
+            set_password, write_text_file, read_text_file, read_backup_file, export_backup, preview_import, apply_import, app_icon, extension_status, open_extension, list_browsers, install_extension, export_extension_zip, get_autostart, set_autostart, list_apps, guard_status, guard_install, guard_uninstall, restore_printers, app_version, check_update, download_update, open_release_page
         ])
         .build(tauri::generate_context!())
         .expect("error al iniciar la aplicación")
