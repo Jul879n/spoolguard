@@ -1,6 +1,8 @@
 # 7. Ajustes y copias de seguridad
 
-Video de este capítulo: [07 – Ajustes y copias](../media/manual/07-ajustes-y-copias.mp4)
+Video de este capítulo:
+
+https://github.com/user-attachments/assets/b16a45da-8b30-4151-b42a-dfac65eaa893
 
 ## Qué ves
 

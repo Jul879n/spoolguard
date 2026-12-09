@@ -1,6 +1,8 @@
 # 5. Registro
 
-Video de este capítulo: [05 – Registro](../media/manual/05-registro.mp4)
+Video de este capítulo:
+
+https://github.com/user-attachments/assets/897f4376-aebe-4b34-b784-9abea94f3267
 
 ## Qué ves
 

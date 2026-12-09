@@ -1,6 +1,8 @@
 # 10. Bandeja, menú y atajos
 
-Video de este capítulo: [10 – Bandeja, menú y atajos](../media/manual/10-bandeja-menu-y-atajos.mp4)
+Video de este capítulo:
+
+https://github.com/user-attachments/assets/c444706b-4cc2-45d1-a686-57a196757182
 
 ## Qué ves
 

@@ -1,6 +1,8 @@
 # 6. Inventario y red
 
-Video de este capítulo: [06 – Inventario y red](../media/manual/06-inventario-y-red.mp4)
+Video de este capítulo:
+
+https://github.com/user-attachments/assets/b652bc28-6e3d-412d-8cfd-685ffb81236d
 
 ## Qué ves
 

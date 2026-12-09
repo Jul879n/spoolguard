@@ -1,6 +1,8 @@
 # 2. Configuración de inicio (asistente)
 
-Video de este capítulo: [02 – Configuración de inicio](../media/manual/02-configuracion-de-inicio.mp4)
+Video de este capítulo:
+
+https://github.com/user-attachments/assets/7aea1e99-d67d-4343-8bfc-a80a2f32fe02
 
 ## Qué ves
 

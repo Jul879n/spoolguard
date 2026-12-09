@@ -15,16 +15,16 @@ No hace falta saber programar. Cada capítulo trae todo lo necesario para su tem
 
 | N.º | Capítulo | PDF | Video |
 |---|---|---|---|
-| 1 | [Instalación y actualización](01-instalacion.md) | [PDF](pdf/01-instalacion.pdf) | [Video](../media/manual/01-instalacion.mp4) |
-| 2 | [Configuración de inicio (asistente)](02-configuracion-de-inicio.md) | [PDF](pdf/02-configuracion-de-inicio.pdf) | [Video](../media/manual/02-configuracion-de-inicio.mp4) |
-| 3 | [Impresoras](03-impresoras.md) | [PDF](pdf/03-impresoras.pdf) | [Video](../media/manual/03-impresoras.mp4) |
-| 4 | [Reglas](04-reglas.md) | [PDF](pdf/04-reglas.pdf) | [Video](../media/manual/04-reglas.mp4) |
-| 5 | [Registro](05-registro.md) | [PDF](pdf/05-registro.pdf) | [Video](../media/manual/05-registro.mp4) |
-| 6 | [Inventario y red](06-inventario-y-red.md) | [PDF](pdf/06-inventario-y-red.pdf) | [Video](../media/manual/06-inventario-y-red.mp4) |
-| 7 | [Ajustes y copias de seguridad](07-ajustes-y-copias.md) | [PDF](pdf/07-ajustes-y-copias.pdf) | [Video](../media/manual/07-ajustes-y-copias.mp4) |
-| 8 | [Extensión de navegador](08-extension-navegador.md) | [PDF](pdf/08-extension-navegador.pdf) | [Video](../media/manual/08-extension-navegador.mp4) |
-| 9 | [Servidor (panel web)](09-servidor.md) | [PDF](pdf/09-servidor.pdf) | [Video](../media/manual/09-servidor.mp4) |
-| 10 | [Bandeja, menú y atajos](10-bandeja-menu-y-atajos.md) | [PDF](pdf/10-bandeja-menu-y-atajos.pdf) | [Video](../media/manual/10-bandeja-menu-y-atajos.mp4) |
+| 1 | [Instalación y actualización](01-instalacion.md) | [PDF](pdf/01-instalacion.pdf) | [Video](https://github.com/user-attachments/assets/08564e6e-3ac1-4326-990b-750d0ca62aa0) |
+| 2 | [Configuración de inicio (asistente)](02-configuracion-de-inicio.md) | [PDF](pdf/02-configuracion-de-inicio.pdf) | [Video](https://github.com/user-attachments/assets/7aea1e99-d67d-4343-8bfc-a80a2f32fe02) |
+| 3 | [Impresoras](03-impresoras.md) | [PDF](pdf/03-impresoras.pdf) | [Video](https://github.com/user-attachments/assets/77d8b6fd-305b-4123-9870-3a61c1133702) |
+| 4 | [Reglas](04-reglas.md) | [PDF](pdf/04-reglas.pdf) | [Video](https://github.com/user-attachments/assets/22de48b6-540a-4f79-88bc-025f881a6ac4) |
+| 5 | [Registro](05-registro.md) | [PDF](pdf/05-registro.pdf) | [Video](https://github.com/user-attachments/assets/897f4376-aebe-4b34-b784-9abea94f3267) |
+| 6 | [Inventario y red](06-inventario-y-red.md) | [PDF](pdf/06-inventario-y-red.pdf) | [Video](https://github.com/user-attachments/assets/b652bc28-6e3d-412d-8cfd-685ffb81236d) |
+| 7 | [Ajustes y copias de seguridad](07-ajustes-y-copias.md) | [PDF](pdf/07-ajustes-y-copias.pdf) | [Video](https://github.com/user-attachments/assets/b16a45da-8b30-4151-b42a-dfac65eaa893) |
+| 8 | [Extensión de navegador](08-extension-navegador.md) | [PDF](pdf/08-extension-navegador.pdf) | [Video](https://github.com/user-attachments/assets/899fd1c0-b41a-4c04-adf2-25c49904ebb1) |
+| 9 | [Servidor (panel web)](09-servidor.md) | [PDF](pdf/09-servidor.pdf) | [Video](https://github.com/user-attachments/assets/bde79f75-a47f-47d5-b929-ddbdefa377df) |
+| 10 | [Bandeja, menú y atajos](10-bandeja-menu-y-atajos.md) | [PDF](pdf/10-bandeja-menu-y-atajos.pdf) | [Video](https://github.com/user-attachments/assets/c444706b-4cc2-45d1-a686-57a196757182) |
 | 11 | [Problemas frecuentes](11-problemas-frecuentes.md) | [PDF](pdf/11-problemas-frecuentes.pdf) | — |
 
 ## Convenciones
