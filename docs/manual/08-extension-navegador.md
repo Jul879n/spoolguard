@@ -1,5 +1,7 @@
 # 8. Extensión de navegador
 
+Video de este capítulo: [08 – Extensión de navegador](../media/manual/08-extension-navegador.mp4)
+
 ## Qué ves
 
 La extensión «SpoolGuard Web» es opcional. Hace falta para que las reglas por sitio web funcionen bien:

@@ -1,5 +1,7 @@
 # 7. Ajustes y copias de seguridad
 
+Video de este capítulo: [07 – Ajustes y copias](../media/manual/07-ajustes-y-copias.mp4)
+
 ## Qué ves
 
 La vista **Ajustes** se abre también con ⌘, (Ctrl+, en Windows y Linux). Tiene estas tarjetas:

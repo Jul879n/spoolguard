@@ -1,8 +1,8 @@
 # Manual de uso de SpoolGuard
 
-Versión 0.3.1. Manual pantalla por pantalla de la app de escritorio (macOS, Windows y Linux) y del panel web del servidor (Docker).
+Versión 0.3.1. Manual pantalla por pantalla de la app de escritorio (macOS, Windows y Linux) y del panel web del servidor (Docker). Los capítulos 1 al 10 tienen su video.
 
-También está en un solo archivo: [SpoolGuard-manual.pdf](SpoolGuard-manual.pdf).
+También está en un solo archivo: [SpoolGuard-manual.pdf](SpoolGuard-manual.pdf). Índice de videos: [docs/media/manual](../media/manual/README.md).
 
 ## A quién va dirigido
 
@@ -13,19 +13,19 @@ No hace falta saber programar. Cada capítulo trae todo lo necesario para su tem
 
 ## Capítulos
 
-| N.º | Capítulo | PDF |
-|---|---|---|
-| 1 | [Instalación y actualización](01-instalacion.md) | [PDF](pdf/01-instalacion.pdf) |
-| 2 | [Configuración de inicio (asistente)](02-configuracion-de-inicio.md) | [PDF](pdf/02-configuracion-de-inicio.pdf) |
-| 3 | [Impresoras](03-impresoras.md) | [PDF](pdf/03-impresoras.pdf) |
-| 4 | [Reglas](04-reglas.md) | [PDF](pdf/04-reglas.pdf) |
-| 5 | [Registro](05-registro.md) | [PDF](pdf/05-registro.pdf) |
-| 6 | [Inventario y red](06-inventario-y-red.md) | [PDF](pdf/06-inventario-y-red.pdf) |
-| 7 | [Ajustes y copias de seguridad](07-ajustes-y-copias.md) | [PDF](pdf/07-ajustes-y-copias.pdf) |
-| 8 | [Extensión de navegador](08-extension-navegador.md) | [PDF](pdf/08-extension-navegador.pdf) |
-| 9 | [Servidor (panel web)](09-servidor.md) | [PDF](pdf/09-servidor.pdf) |
-| 10 | [Bandeja, menú y atajos](10-bandeja-menu-y-atajos.md) | [PDF](pdf/10-bandeja-menu-y-atajos.pdf) |
-| 11 | [Problemas frecuentes](11-problemas-frecuentes.md) | [PDF](pdf/11-problemas-frecuentes.pdf) |
+| N.º | Capítulo | PDF | Video |
+|---|---|---|---|
+| 1 | [Instalación y actualización](01-instalacion.md) | [PDF](pdf/01-instalacion.pdf) | [Video](../media/manual/01-instalacion.mp4) |
+| 2 | [Configuración de inicio (asistente)](02-configuracion-de-inicio.md) | [PDF](pdf/02-configuracion-de-inicio.pdf) | [Video](../media/manual/02-configuracion-de-inicio.mp4) |
+| 3 | [Impresoras](03-impresoras.md) | [PDF](pdf/03-impresoras.pdf) | [Video](../media/manual/03-impresoras.mp4) |
+| 4 | [Reglas](04-reglas.md) | [PDF](pdf/04-reglas.pdf) | [Video](../media/manual/04-reglas.mp4) |
+| 5 | [Registro](05-registro.md) | [PDF](pdf/05-registro.pdf) | [Video](../media/manual/05-registro.mp4) |
+| 6 | [Inventario y red](06-inventario-y-red.md) | [PDF](pdf/06-inventario-y-red.pdf) | [Video](../media/manual/06-inventario-y-red.mp4) |
+| 7 | [Ajustes y copias de seguridad](07-ajustes-y-copias.md) | [PDF](pdf/07-ajustes-y-copias.pdf) | [Video](../media/manual/07-ajustes-y-copias.mp4) |
+| 8 | [Extensión de navegador](08-extension-navegador.md) | [PDF](pdf/08-extension-navegador.pdf) | [Video](../media/manual/08-extension-navegador.mp4) |
+| 9 | [Servidor (panel web)](09-servidor.md) | [PDF](pdf/09-servidor.pdf) | [Video](../media/manual/09-servidor.mp4) |
+| 10 | [Bandeja, menú y atajos](10-bandeja-menu-y-atajos.md) | [PDF](pdf/10-bandeja-menu-y-atajos.pdf) | [Video](../media/manual/10-bandeja-menu-y-atajos.mp4) |
+| 11 | [Problemas frecuentes](11-problemas-frecuentes.md) | [PDF](pdf/11-problemas-frecuentes.pdf) | — |
 
 ## Convenciones
 
@@ -33,7 +33,7 @@ No hace falta saber programar. Cada capítulo trae todo lo necesario para su tem
 - «Comillas»: mensajes, títulos y estados tal como aparecen en pantalla (por ejemplo, «✓ Control activo»).
 - `Código`: comandos, rutas de archivo y valores que se escriben tal cual.
 - ⌘ es la tecla Comando de macOS; en Windows y Linux se usa Ctrl.
-- Las capturas usan una organización ficticia, «Comercial Andes», con cuatro impresoras (Contabilidad, Bodega-Etiquetas, Recepcion y Gerencia), cuatro usuarios (ana.rojas, pedro.soto, carla.diaz y jorge.munoz) y tres equipos (PC-CAJA-01, PC-BODEGA y NB-GERENCIA).
+- Las capturas y los videos usan una organización ficticia, «Comercial Andes», con cuatro impresoras (Contabilidad, Bodega-Etiquetas, Recepcion y Gerencia), cuatro usuarios (ana.rojas, pedro.soto, carla.diaz y jorge.munoz) y tres equipos (PC-CAJA-01, PC-BODEGA y NB-GERENCIA).
 
 ## Cómo funciona, en una línea
 

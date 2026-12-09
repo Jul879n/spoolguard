@@ -1,5 +1,7 @@
 # 2. Configuración de inicio (asistente)
 
+Video de este capítulo: [02 – Configuración de inicio](../media/manual/02-configuracion-de-inicio.mp4)
+
 ## Qué ves
 
 La primera vez que abres la app aparece el diálogo «Configuración de inicio». Tiene 7 pasos y muestra el estado real de cada ajuste. Arriba dice «Paso N de 7» y una fila de puntos marca en qué paso vas.

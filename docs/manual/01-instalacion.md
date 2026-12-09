@@ -1,5 +1,7 @@
 # 1. Instalación y actualización
 
+Video de este capítulo: [01 – Instalación](../media/manual/01-instalacion.mp4)
+
 ## Qué ves
 
 SpoolGuard se descarga desde la [página de releases](https://github.com/Jul879n/spoolguard/releases/latest). Hay un archivo por sistema:
