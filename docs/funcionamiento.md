@@ -26,7 +26,7 @@ En el directorio de datos de la app (macOS: `~/Library/Application Support/cl.co
 
 ## Cierre de la app
 
-- La X de la ventana y Cmd+W ("Cerrar ventana" del menú Ventana) cierran la aplicación, no la ocultan, y al salir se liberan las colas. Salir desde el menú o la bandeja hace lo mismo.
+- La X de la ventana y Cmd+W ("Cerrar ventana" del menú Ventana) solo ocultan la ventana: la app sigue en la bandeja y el control sigue activo. Las colas se liberan al salir de verdad: **Salir** desde el menú o la bandeja, o Cmd+Q.
 - Al iniciar, la app lanza un proceso guardián (el mismo ejecutable con `--guardian <pid> <directorio>`), desacoplado de ella. Si la app muere a la fuerza, el guardián detecta que el proceso desapareció y libera las colas de `managed.json`. Si mientras tanto se abrió otra instancia (`app.pid` apunta a un proceso vivo distinto), deja que esa instancia gestione las colas.
 - Así no quedan trabajos en pausa sin la app en marcha. La excepción es un apagón o un corte que mate también al guardián: al abrir la app de nuevo se retoma el control (los trabajos retenidos se evalúan, y las colas sin regla activa se liberan).
 

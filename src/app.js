@@ -221,12 +221,15 @@ async function save(p) {
     w = await call(cmd, args);
   }
   if (g) {
-    // El global devuelve { warning, denied }: las colas sin permiso se pueden conceder y reintentar.
-    if (w.denied.length && await ask(`estas impresoras: ${w.denied.join(", ")}`)) {
-      for (const n of w.denied) await call("grant_printer_access", { printer: n });
-      w = await call(cmd, args);
+    // El escritorio devuelve { warning, denied } (las colas sin permiso se pueden conceder y reintentar);
+    // el servidor devuelve solo el aviso (texto) o null.
+    const res = (x) => (x && typeof x === "object" ? x : { warning: x, denied: [] });
+    let r = res(w);
+    if (r.denied.length && await ask(`estas impresoras: ${r.denied.join(", ")}`)) {
+      for (const n of r.denied) await call("grant_printer_access", { printer: n });
+      r = res(await call(cmd, args));
     }
-    w = w.warning;
+    w = r.warning;
   }
   if (w) toast(w);
 }
@@ -584,6 +587,7 @@ async function setupDialog() {
   };
   const draw = async () => {
     const st = await state(), s = st[n], last = n === st.length - 1;
+    if (!d.isConnected) return; // se cerró mientras se leía el estado (p. ej. «Abrir Reglas»)
     const tag = s.ok === null ? ["off", "Manual"] : s.ok ? ["ok", "✓ Listo"] : s.opt ? ["off", "Opcional"] : ["warn", "Pendiente"];
     d.innerHTML = `<form method="dialog" class="dlg"><b>Configuración de inicio</b>
       <div class="sub">Paso ${n + 1} de ${st.length}</div>
@@ -593,7 +597,7 @@ async function setupDialog() {
       ${s.b ? `<div><button class="btn" type="button" id="su-act">${esc(s.b[0])}</button></div>` : ""}
       <div class="row" style="justify-content:space-between"><button class="btn" value="skip">Omitir configuración</button>
         <span class="row">${n ? '<button class="btn" type="button" id="su-back">Atrás</button>' : ""}<button class="btn pri" type="button" id="su-next">${last ? "Terminar" : "Siguiente"}</button></span></div></form>`;
-    if ($("#su-act")) $("#su-act").onclick = async () => { await s.b[1](); if (d.isConnected) draw(); };
+    if ($("#su-act")) $("#su-act").onclick = async () => { await s.b[1](); if (d.isConnected && d.open) draw(); };
     if ($("#su-back")) $("#su-back").onclick = () => { n--; draw(); };
     $("#su-next").onclick = () => { if (last) d.close(); else { n++; draw(); } };
   };
