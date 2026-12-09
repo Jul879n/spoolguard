@@ -1,6 +1,8 @@
 # 3. Impresoras
 
-Video de este capítulo: [03 – Impresoras](../media/manual/03-impresoras.mp4)
+Video de este capítulo:
+
+https://github.com/user-attachments/assets/77d8b6fd-305b-4123-9870-3a61c1133702
 
 ## Qué ves
 

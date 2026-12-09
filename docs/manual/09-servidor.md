@@ -1,6 +1,8 @@
 # 9. Servidor (panel web)
 
-Video de este capítulo: [09 – Servidor](../media/manual/09-servidor.mp4)
+Video de este capítulo:
+
+https://github.com/user-attachments/assets/bde79f75-a47f-47d5-b929-ddbdefa377df
 
 ## Qué ves
 

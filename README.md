@@ -70,18 +70,45 @@ Con subtítulos y voz sintética en español (generada localmente); sin música 
 
 Un video por tema, cada uno completo por sí solo, con voz y subtítulos en español. Índice con miniaturas: [docs/media/manual](docs/media/manual/README.md).
 
-| Tutorial | Capítulo |
-|---|---|
-| [01 · Instalación y actualización](docs/media/manual/01-instalacion.mp4) | [docs/manual/01-instalacion.md](docs/manual/01-instalacion.md) |
-| [02 · Configuración de inicio](docs/media/manual/02-configuracion-de-inicio.mp4) | [docs/manual/02-configuracion-de-inicio.md](docs/manual/02-configuracion-de-inicio.md) |
-| [03 · Impresoras](docs/media/manual/03-impresoras.mp4) | [docs/manual/03-impresoras.md](docs/manual/03-impresoras.md) |
-| [04 · Reglas](docs/media/manual/04-reglas.mp4) | [docs/manual/04-reglas.md](docs/manual/04-reglas.md) |
-| [05 · Registro](docs/media/manual/05-registro.mp4) | [docs/manual/05-registro.md](docs/manual/05-registro.md) |
-| [06 · Inventario y red](docs/media/manual/06-inventario-y-red.mp4) | [docs/manual/06-inventario-y-red.md](docs/manual/06-inventario-y-red.md) |
-| [07 · Ajustes y copias de seguridad](docs/media/manual/07-ajustes-y-copias.mp4) | [docs/manual/07-ajustes-y-copias.md](docs/manual/07-ajustes-y-copias.md) |
-| [08 · Extensión de navegador](docs/media/manual/08-extension-navegador.mp4) | [docs/manual/08-extension-navegador.md](docs/manual/08-extension-navegador.md) |
-| [09 · Servidor (panel web)](docs/media/manual/09-servidor.mp4) | [docs/manual/09-servidor.md](docs/manual/09-servidor.md) |
-| [10 · Bandeja, menú y atajos](docs/media/manual/10-bandeja-menu-y-atajos.mp4) | [docs/manual/10-bandeja-menu-y-atajos.md](docs/manual/10-bandeja-menu-y-atajos.md) |
+**01 · Instalación y actualización** — [capítulo](docs/manual/01-instalacion.md) · [PDF](docs/manual/pdf/01-instalacion.pdf)
+
+https://github.com/user-attachments/assets/08564e6e-3ac1-4326-990b-750d0ca62aa0
+
+**02 · Configuración de inicio** — [capítulo](docs/manual/02-configuracion-de-inicio.md) · [PDF](docs/manual/pdf/02-configuracion-de-inicio.pdf)
+
+https://github.com/user-attachments/assets/7aea1e99-d67d-4343-8bfc-a80a2f32fe02
+
+**03 · Impresoras** — [capítulo](docs/manual/03-impresoras.md) · [PDF](docs/manual/pdf/03-impresoras.pdf)
+
+https://github.com/user-attachments/assets/77d8b6fd-305b-4123-9870-3a61c1133702
+
+**04 · Reglas** — [capítulo](docs/manual/04-reglas.md) · [PDF](docs/manual/pdf/04-reglas.pdf)
+
+https://github.com/user-attachments/assets/22de48b6-540a-4f79-88bc-025f881a6ac4
+
+**05 · Registro** — [capítulo](docs/manual/05-registro.md) · [PDF](docs/manual/pdf/05-registro.pdf)
+
+https://github.com/user-attachments/assets/897f4376-aebe-4b34-b784-9abea94f3267
+
+**06 · Inventario y red** — [capítulo](docs/manual/06-inventario-y-red.md) · [PDF](docs/manual/pdf/06-inventario-y-red.pdf)
+
+https://github.com/user-attachments/assets/b652bc28-6e3d-412d-8cfd-685ffb81236d
+
+**07 · Ajustes y copias de seguridad** — [capítulo](docs/manual/07-ajustes-y-copias.md) · [PDF](docs/manual/pdf/07-ajustes-y-copias.pdf)
+
+https://github.com/user-attachments/assets/b16a45da-8b30-4151-b42a-dfac65eaa893
+
+**08 · Extensión de navegador** — [capítulo](docs/manual/08-extension-navegador.md) · [PDF](docs/manual/pdf/08-extension-navegador.pdf)
+
+https://github.com/user-attachments/assets/899fd1c0-b41a-4c04-adf2-25c49904ebb1
+
+**09 · Servidor (panel web)** — [capítulo](docs/manual/09-servidor.md) · [PDF](docs/manual/pdf/09-servidor.pdf)
+
+https://github.com/user-attachments/assets/bde79f75-a47f-47d5-b929-ddbdefa377df
+
+**10 · Bandeja, menú y atajos** — [capítulo](docs/manual/10-bandeja-menu-y-atajos.md) · [PDF](docs/manual/pdf/10-bandeja-menu-y-atajos.pdf)
+
+https://github.com/user-attachments/assets/c444706b-4cc2-45d1-a686-57a196757182
 
 ## Instalación rápida
 

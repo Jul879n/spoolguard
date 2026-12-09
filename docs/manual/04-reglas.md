@@ -1,6 +1,8 @@
 # 4. Reglas
 
-Video de este capítulo: [04 – Reglas](../media/manual/04-reglas.mp4)
+Video de este capítulo:
+
+https://github.com/user-attachments/assets/22de48b6-540a-4f79-88bc-025f881a6ac4
 
 ## Qué ves
 

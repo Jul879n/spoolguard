@@ -1,6 +1,8 @@
 # 8. Extensión de navegador
 
-Video de este capítulo: [08 – Extensión de navegador](../media/manual/08-extension-navegador.mp4)
+Video de este capítulo:
+
+https://github.com/user-attachments/assets/899fd1c0-b41a-4c04-adf2-25c49904ebb1
 
 ## Qué ves
 

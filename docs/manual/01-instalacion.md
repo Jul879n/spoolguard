@@ -1,6 +1,8 @@
 # 1. Instalación y actualización
 
-Video de este capítulo: [01 – Instalación](../media/manual/01-instalacion.mp4)
+Video de este capítulo:
+
+https://github.com/user-attachments/assets/08564e6e-3ac1-4326-990b-750d0ca62aa0
 
 ## Qué ves
 
